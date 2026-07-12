@@ -1,0 +1,42 @@
+{
+  "budget": {
+    "hermes_gib": 0.35,
+    "kv_cache_gib": 0.75,
+    "max_weight_gib": 11.55,
+    "operating_ceiling_gib": 13.5,
+    "os_headroom_gib": 2.5,
+    "physical_gib": 16.0,
+    "runtime_gib": 0.85
+  },
+  "known_file_gib": {
+    "gguf_Q3_K_M": 12.653,
+    "gguf_Q3_K_S": 11.51,
+    "gguf_UD_IQ2_M": 10.101,
+    "gguf_UD_IQ2_XXS": 8.744,
+    "hermes_Q4_K_M": 15.411,
+    "hermes_Q8_0": 26.632,
+    "mlx_4bit": 14.977
+  },
+  "parameters": 26900000000,
+  "planning_fit_before_measurement": {
+    "gguf_Q3_K_M": false,
+    "gguf_Q3_K_S": true,
+    "gguf_UD_IQ2_M": true,
+    "gguf_UD_IQ2_XXS": true,
+    "hermes_Q4_K_M": false,
+    "hermes_Q8_0": false,
+    "mlx_4bit": false
+  },
+  "theoretical_weight_gib": {
+    "BF16": 50.105,
+    "FP16": 50.105,
+    "FP8": 25.053,
+    "INT2": 6.263,
+    "INT3": 9.395,
+    "INT4": 12.526,
+    "INT5": 15.658,
+    "INT6": 18.789,
+    "INT8": 25.053
+  },
+  "warning": "File-size fit is not runtime fit. Promote only after measured peak RAM, swap delta, and stability tests."
+}

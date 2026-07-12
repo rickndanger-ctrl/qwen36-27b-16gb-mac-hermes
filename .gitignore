@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+artifacts/
+models/
+datasets/raw/
+logs/*.log
+results/*.bin
+results/*.gguf
+results/*.safetensors
+*.gguf
+*.safetensors

@@ -1,0 +1,45 @@
+{
+  "mission": "Commander Hermes Qwen Compression Project",
+  "source_policy": "Never overwrite or transform in place. Pin every source by immutable Hugging Face revision and verify downloaded file hashes.",
+  "behavioral_baseline": {
+    "repo": "mkadrlik/hermes-Qwen3.6-27B-FT-Q8_0",
+    "revision": "521a4a166a6905678b5590b41160615fb2652fb1",
+    "license": "apache-2.0",
+    "preferred_file": "hermes-Qwen3.6-27B-FT-q8_0.gguf",
+    "preferred_file_bytes": 28595762144,
+    "historical_runtime_file": "hermes-Qwen3.6-27B-FT-Q4_K_M.gguf",
+    "historical_runtime_file_bytes": 16547398624,
+    "role": "Exact historical Hermes behavior baseline. GGUF-only; not suitable as the sole source for structural surgery."
+  },
+  "structural_source": {
+    "repo": "Qwen/Qwen3.6-27B",
+    "revision": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
+    "license": "apache-2.0",
+    "weight_bytes": 55562855904,
+    "repo_bytes": 55586107940,
+    "tensor_count": 1199,
+    "shard_count": 15,
+    "role": "Official BF16 source for architecture analysis, pruning, repair, and conversion."
+  },
+  "apple_bf16_reference": {
+    "repo": "mlx-community/Qwen3.6-27B-bf16",
+    "revision": "e3d7ee20c3abdb072783ea696b2fe044aa85bf89",
+    "license": "apache-2.0",
+    "repo_bytes": 54740452239,
+    "role": "Apple/MLX BF16 conversion reference, not an independent source model."
+  },
+  "quantization_reference": {
+    "repo": "mlx-community/Qwen3.6-27B-4bit",
+    "revision": "c000ac2c2057d94be3fa931000c31723aac53282",
+    "license": "apache-2.0",
+    "repo_bytes": 16081490064,
+    "role": "Quantization-only MLX baseline."
+  },
+  "artifact_root_target": "/Users/richardholguin/Models/Qwen-Compression-Lab",
+  "downloaded": false,
+  "notes": [
+    "No weight file was present on Mac mini 1 or Mac mini 2 at initial inspection.",
+    "Historical Q4_K_M file was deleted before this mission and must be reacquired by pinned revision if used.",
+    "Large artifacts remain outside Git."
+  ]
+}

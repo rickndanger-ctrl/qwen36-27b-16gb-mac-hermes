@@ -55,6 +55,7 @@ def build_report(parameters: int = 26_900_000_000) -> dict:
         "mlx_4bit": 16_081_490_064,
         "gguf_Q3_K_M": 13_586_217_184,
         "gguf_Q3_K_S": 12_358_727_904,
+        "gguf_UD_IQ3_XXS": 11_994_777_824,
         "gguf_UD_IQ2_M": 10_846_136_544,
         "gguf_UD_IQ2_XXS": 9_388_779_744,
     }

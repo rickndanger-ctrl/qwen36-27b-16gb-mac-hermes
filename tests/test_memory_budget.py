@@ -26,6 +26,11 @@ class MemoryBudgetTests(unittest.TestCase):
         report = mb.build_report()
         self.assertFalse(report["planning_fit_before_measurement"]["gguf_Q3_K_M"])
         self.assertTrue(report["planning_fit_before_measurement"]["gguf_Q3_K_S"])
+        self.assertTrue(report["planning_fit_before_measurement"]["gguf_UD_IQ3_XXS"])
+        self.assertLess(
+            report["known_file_gib"]["gguf_UD_IQ3_XXS"],
+            report["known_file_gib"]["gguf_Q3_K_S"],
+        )
 
     def test_invalid_inputs_fail(self):
         with self.assertRaises(ValueError):

@@ -13,6 +13,7 @@
     "gguf_Q3_K_S": 11.51,
     "gguf_UD_IQ2_M": 10.101,
     "gguf_UD_IQ2_XXS": 8.744,
+    "gguf_UD_IQ3_XXS": 11.171,
     "hermes_Q4_K_M": 15.411,
     "hermes_Q8_0": 26.632,
     "mlx_4bit": 14.977
@@ -23,6 +24,7 @@
     "gguf_Q3_K_S": true,
     "gguf_UD_IQ2_M": true,
     "gguf_UD_IQ2_XXS": true,
+    "gguf_UD_IQ3_XXS": true,
     "hermes_Q4_K_M": false,
     "hermes_Q8_0": false,
     "mlx_4bit": false

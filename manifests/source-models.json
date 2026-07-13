@@ -7,8 +7,13 @@
     "license": "apache-2.0",
     "preferred_file": "hermes-Qwen3.6-27B-FT-q8_0.gguf",
     "preferred_file_bytes": 28595762144,
+    "preferred_file_sha256": "5b3eb011a6f87d25a087a5169fc16b315d84ad4859ccc9149b329c0f62f410b3",
     "historical_runtime_file": "hermes-Qwen3.6-27B-FT-Q4_K_M.gguf",
     "historical_runtime_file_bytes": 16547398624,
+    "historical_runtime_file_sha256": "8bd73e49db7b13631baead017ee68915925ef7d3e3fb100b185bf1c4a82b1871",
+    "local_path": "/Users/richardholguin/Models/Qwen-Compression-Lab/source/mkadrlik-hermes-Qwen3.6-27B-FT-Q8_0-521a4a16",
+    "local_manifest": "LOCAL_SHA256_MANIFEST.json",
+    "local_read_only_verified": true,
     "role": "Exact historical Hermes behavior baseline. GGUF-only; not suitable as the sole source for structural surgery."
   },
   "structural_source": {
@@ -36,7 +41,7 @@
     "role": "Quantization-only MLX baseline."
   },
   "artifact_root_target": "/Users/richardholguin/Models/Qwen-Compression-Lab",
-  "downloaded": false,
+  "downloaded": true,
   "notes": [
     "No weight file was present on Mac mini 1 or Mac mini 2 at initial inspection.",
     "Historical Q4_K_M file was deleted before this mission and must be reacquired by pinned revision if used.",

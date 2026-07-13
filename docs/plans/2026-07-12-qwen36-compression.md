@@ -86,3 +86,16 @@ Each branch runs the fast benchmark tier before promotion. No branch overwrites 
 - Hermes identity and safety smoke tests.
 - Rebuild from pinned sources using recorded commands.
 - Independent Commander verification of every “done” claim.
+
+## Public release and dedicated Hermes identity
+
+Rick approved publication after the engineering gates pass. Final delivery must include:
+
+1. A public repository containing reproducible scripts, pinned revisions, configuration, benchmark prompts/graders, failed-experiment records, license notices, and redacted proof.
+2. No model weights committed to Git. Publish large artifacts separately only where licensing, hosting limits, provenance, and checksums are satisfied.
+3. A clean isolated Hermes profile for the winning model. Do not replace Commander, Mechanic, Ornith, Wiki Honu, or any existing route.
+4. External Hermes `SOUL.md`, safety rules, skills, memory, and tool policy so mutable operating behavior is not frozen into model weights.
+5. A dedicated Telegram bot identity. Rick will provide its token later through a secure handoff; never place the token in Git, Obsidian, benchmark logs, documentation, or chat.
+6. Before enabling that profile: exact configuration backup, rollback command, one-token/one-identity verification, Telegram `getMe` proof, gateway PID/startup proof, direct-reply smoke, tool-call smoke, and current-vs-stale inventory.
+7. A public benchmark table that distinguishes semantic pass, strict-format pass, runtime fit, swap, speed, context, and known limitations. Do not market the candidate as complete before long-task and Hermes integration gates pass.
+8. A YouTube-friendly demonstration script that uses only reproducible public inputs and contains no credentials, private files, personal identifiers, or misleading performance claims.

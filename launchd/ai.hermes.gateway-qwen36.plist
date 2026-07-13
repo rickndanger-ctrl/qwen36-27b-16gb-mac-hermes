@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>ai.hermes.gateway-qwen36</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__HOME__/.hermes/hermes-agent/venv/bin/python</string>
+        <string>__HOME__/Models/Qwen-Compression-Lab/tools/qwen36_hermes.py</string>
+        <string>--profile</string>
+        <string>qwen36</string>
+        <string>gateway</string>
+        <string>run</string>
+        <string>--replace</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__HOME__/.hermes/profiles/qwen36</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__HOME__/.hermes/hermes-agent/venv/bin:__HOME__/.hermes/hermes-agent/node_modules/.bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>VIRTUAL_ENV</key>
+        <string>__HOME__/.hermes/hermes-agent/venv</string>
+        <key>HERMES_HOME</key>
+        <string>__HOME__/.hermes/profiles/qwen36</string>
+    </dict>
+
+    <key>LimitLoadToSessionType</key>
+    <array>
+        <string>Aqua</string>
+        <string>Background</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/.hermes/profiles/qwen36/logs/gateway.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/.hermes/profiles/qwen36/logs/gateway.error.log</string>
+</dict>
+</plist>

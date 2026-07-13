@@ -1,0 +1,13 @@
+Qwen Compression Lab
+Copyright 2026 Richard Holguin
+
+This repository's original scripts and documentation are licensed under Apache License 2.0.
+
+Third-party components and artifacts are not relicensed by this repository:
+
+- Qwen3.6-27B: Alibaba Cloud / Qwen team, Apache-2.0. Model weights are not included.
+- Qwen3.6-27B UD-IQ2_M GGUF: distributed by unsloth/Qwen3.6-27B-GGUF under the source model's applicable license. The artifact is not included; provenance and checksum are documented.
+- llama.cpp: ggml-org, MIT license. Source/binaries are not included; the exact commit is documented.
+- Hermes Agent: Nous Research, MIT license. Source is not included; this project supplies a profile-local launcher and configuration template.
+
+See `manifests/source-models.json` and `docs/reports/RESEARCH.md` for pinned revisions and provenance.

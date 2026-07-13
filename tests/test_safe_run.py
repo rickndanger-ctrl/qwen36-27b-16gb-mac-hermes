@@ -45,6 +45,11 @@ class SafeRunTests(unittest.TestCase):
         self.assertEqual(result["stop_reason"], "log_limit")
         self.assertLessEqual(len(stdout), 1024)
 
+    def test_parse_swap_used_mib(self):
+        text = "vm.swapusage: total = 5120.00M  used = 4530.56M  free = 589.44M  (encrypted)"
+        self.assertEqual(safe_run.parse_swap_used_mib(text), 4530.56)
+        self.assertIsNone(safe_run.parse_swap_used_mib("unavailable"))
+
 
 if __name__ == "__main__":
     unittest.main()

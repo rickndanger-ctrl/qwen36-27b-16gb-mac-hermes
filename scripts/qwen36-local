@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE="${1:-file}"
+if [[ "$MODE" != "file" && "$MODE" != "terminal" ]]; then
+  echo "usage: qwen36-local {file|terminal} [Hermes arguments...]" >&2
+  exit 2
+fi
+shift || true
+
+ROOT="$HOME/Models/Qwen-Compression-Lab"
+WORKSPACE="$HOME/Documents/Qwen36 Hermes Workspace"
+PY="$HOME/.hermes/hermes-agent/venv/bin/python"
+CONTROL="$ROOT/tools/qwen36-server-control.sh"
+LAUNCHER="$ROOT/tools/qwen36_hermes.py"
+
+"$CONTROL" start >/dev/null
+cd "$WORKSPACE"
+exec "$PY" "$LAUNCHER" --profile qwen36 chat -t "$MODE" "$@"

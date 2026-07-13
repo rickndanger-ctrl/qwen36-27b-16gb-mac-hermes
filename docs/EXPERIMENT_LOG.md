@@ -134,3 +134,11 @@ Every experiment appends one section using this schema. Failed experiments are r
 - **Output:** identified itself as Qwen36, a local Qwen3.6-27B IQ2_M Hermes development worker; described its workspace-development role and conservative safety posture; correctly reported Telegram disabled.
 - **Cold wall time:** 364.34s.
 - **Conclusion:** the final installed profile, SOUL, compact runtime skill, local model route, and safety state load successfully after rollback/reinstall.
+
+## TELEGRAM-20260713 — compatibility gateway and direct reply
+
+- **Status:** direct Telegram model reply passed; native Telegram file-action proof remains a separate gate.
+- **Initial failure retained:** `hermes gateway install` launched standard `hermes_cli.main`, so each inbound message hit Hermes's 64K minimum before Qwen. Switching to the compatibility launcher removed that error but exposed a second failure: Hermes's full default Telegram tool catalog exhausted the measured 8K context during compression.
+- **Fix:** dedicated `ai.hermes.gateway-qwen36` LaunchAgent now starts `qwen36_hermes.py --profile qwen36 gateway run --replace`; Telegram is restricted to the qualified file-only catalog. No shared Hermes source or unrelated profile was changed.
+- **Live proof:** post-fix inbound received; zero context-floor errors, compression exhaustion, agent errors, or tracebacks; model response completed in 393.7s and gateway confirmed streamed delivery. The current cold prompt used approximately 3,384 tokens and 402.73s of prompt evaluation.
+- **Durability:** installer preserves existing qwen36 Telegram enablement, fails closed if enabled without a profile token, renders the compatibility gateway template, and reapplies file-only Telegram tools. Public source remains credential-free.

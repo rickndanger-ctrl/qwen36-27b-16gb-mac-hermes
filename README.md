@@ -55,4 +55,4 @@ The server remains resident for prompt caching inside a live conversation. The f
 - File and terminal tools are separate modes. Their combined fixed catalog exceeds the 8K server window by 32 tokens.
 - Cold evaluation of Hermes's roughly 3K-token prefix takes approximately six minutes. A second turn in the same warm live conversation measured 13 seconds; saved-slot restoration was tested and rejected because restoring a 212MB KV state hung beyond 180 seconds.
 - The model produced an incorrect Portland-airport transit fact without retrieval. Treat external facts as untrusted until grounded in official data.
-- Telegram remains disabled until a dedicated bot token is supplied securely. Never place credentials in this repository.
+- Telegram source is credential-free. The qualified runtime path uses a dedicated profile-local token, the fail-closed `qwen36_hermes.py` gateway entry point, and file-only Telegram tools. A verified cold direct reply took 393.7 seconds; never place credentials in this repository.

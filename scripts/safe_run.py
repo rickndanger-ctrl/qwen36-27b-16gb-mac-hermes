@@ -26,6 +26,12 @@ def command_output(command: list[str]) -> str:
         return f"unavailable: {type(exc).__name__}"
 
 
+def parse_swap_used_mib(text: str) -> float | None:
+    """Extract macOS vm.swapusage used MiB, or None when unavailable."""
+    match = re.search(r"used\s*=\s*([0-9.]+)M", text)
+    return float(match.group(1)) if match else None
+
+
 def terminate_group(process: subprocess.Popen[bytes]) -> None:
     if process.poll() is not None:
         return
@@ -46,9 +52,11 @@ def terminate_group(process: subprocess.Popen[bytes]) -> None:
 def run_guarded(
     command: list[str], outdir: Path, timeout_seconds: int,
     max_log_bytes: int, min_free_bytes: int,
+    max_swap_growth_mib: int = 0,
 ) -> dict:
     outdir.mkdir(parents=True, exist_ok=True)
     before_swap = command_output(["sysctl", "vm.swapusage"])
+    before_swap_used = parse_swap_used_mib(before_swap)
     before_pressure = command_output(["memory_pressure"])
     start = time.monotonic()
     process = subprocess.Popen(
@@ -75,6 +83,12 @@ def run_guarded(
             stop_reason = "disk_guard"
             terminate_group(process)
             break
+        if max_swap_growth_mib and before_swap_used is not None:
+            current_swap = parse_swap_used_mib(command_output(["sysctl", "vm.swapusage"]))
+            if current_swap is not None and current_swap - before_swap_used > max_swap_growth_mib:
+                stop_reason = "swap_guard"
+                terminate_group(process)
+                break
         try:
             rss = subprocess.run(
                 ["ps", "-o", "rss=", "-p", str(process.pid)],
@@ -145,6 +159,10 @@ def main() -> int:
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--max-log-mib", type=int, default=10)
     parser.add_argument("--min-free-gib", type=int, default=20)
+    parser.add_argument(
+        "--max-swap-growth-mib", type=int, default=0,
+        help="kill when swap used grows by more than this many MiB; 0 disables",
+    )
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = args.command[1:] if args.command and args.command[0] == "--" else args.command
@@ -154,6 +172,7 @@ def main() -> int:
         command, args.outdir, args.timeout,
         args.max_log_mib * 1024 * 1024,
         args.min_free_gib * 1024 ** 3,
+        args.max_swap_growth_mib,
     )
     print(json.dumps({k: result[k] for k in (
         "exit_code", "stop_reason", "duration_seconds", "peak_rss_kib",

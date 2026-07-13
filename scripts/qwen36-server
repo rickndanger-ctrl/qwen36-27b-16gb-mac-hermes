@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "$HOME/Models/Qwen-Compression-Lab/tools/qwen36-server-control.sh" "$@"

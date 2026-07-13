@@ -12,3 +12,7 @@ results/*.gguf
 results/*.safetensors
 *.gguf
 *.safetensors
+*.bin
+.env
+runtime/
+*.receipt.json

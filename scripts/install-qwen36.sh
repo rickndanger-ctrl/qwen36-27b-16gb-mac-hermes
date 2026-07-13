@@ -11,6 +11,8 @@ HERMES="$HOME/.local/bin/hermes"
 HERMES_PY="$HOME/.hermes/hermes-agent/venv/bin/python"
 LABEL="ai.terrorbot.qwen36-server"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+GATEWAY_LABEL="ai.hermes.gateway-qwen36"
+GATEWAY_PLIST="$HOME/Library/LaunchAgents/$GATEWAY_LABEL.plist"
 WORKSPACE="$HOME/Documents/Qwen36 Hermes Workspace"
 
 [[ "$(uname -s)" == Darwin ]] || { echo "BLOCKED: macOS required" >&2; exit 1; }
@@ -33,6 +35,7 @@ if [[ -d "$PROFILE" ]]; then
   backup="$HOME/.hermes/backups/qwen36-install-$(date +%Y%m%d-%H%M%S)"
   mkdir -p "$backup"
   cp -p "$PROFILE/config.yaml" "$PROFILE/SOUL.md" "$PROFILE/.env" "$backup/" 2>/dev/null || true
+  [[ -f "$GATEWAY_PLIST" ]] && cp -p "$GATEWAY_PLIST" "$backup/"
   echo "BACKUP=$backup"
 else
   "$HERMES" profile create qwen36 --no-skills \
@@ -66,7 +69,8 @@ d["agent"]={
 d["compression"]={"enabled":True,"threshold":0.55,"target_ratio":0.25}
 d["toolsets"]=["file"]
 d["terminal"]={"backend":"local","cwd":workspace,"timeout":120}
-d.setdefault("platforms",{})["telegram"]={"enabled":False}
+telegram=d.setdefault("platforms",{}).setdefault("telegram",{})
+telegram.setdefault("enabled",False)
 p.write_text(yaml.safe_dump(d,sort_keys=False)); p.chmod(0o600)
 PY
 
@@ -89,6 +93,40 @@ ln -sf "$HOME/.local/bin/qwen36-file" "$HOME/.local/bin/qwen36"
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 "$ROOT/tools/qwen36-server-control.sh" start
 "$ROOT/tools/qwen36-server-control.sh" status
+
+telegram_enabled=$("$HERMES_PY" - "$PROFILE/config.yaml" <<'PY'
+from pathlib import Path
+import sys,yaml
+d=yaml.safe_load(Path(sys.argv[1]).read_text()) or {}
+print(str(bool(d.get("platforms",{}).get("telegram",{}).get("enabled"))).lower())
+PY
+)
+
+if [[ "$telegram_enabled" == true ]]; then
+  grep -Eq '^TELEGRAM_BOT_TOKEN=.+$' "$PROFILE/.env" || {
+    echo "BLOCKED: qwen36 Telegram is enabled but its profile token is missing" >&2
+    exit 1
+  }
+
+  # The measured 8K runtime fits one split catalog, not Hermes's full
+  # Telegram defaults. Keep the gateway on the qualified file-only lane.
+  "$HERMES" --profile qwen36 tools disable --platform telegram \
+    web browser terminal code_execution vision image_gen x_search tts skills \
+    todo memory session_search clarify delegation cronjob computer_use >/dev/null
+
+  python3 - "$REPO/launchd/$GATEWAY_LABEL.plist" "$GATEWAY_PLIST" "$HOME" <<'PY'
+from pathlib import Path
+import sys
+src,dst,home=map(Path,sys.argv[1:])
+text=src.read_text().replace("__HOME__",str(home))
+if "__HOME__" in text: raise SystemExit("unresolved gateway plist placeholder")
+dst.write_text(text); dst.chmod(0o644)
+PY
+  plutil -lint "$GATEWAY_PLIST" >/dev/null
+  launchctl unload "$GATEWAY_PLIST" 2>/dev/null || true
+  launchctl load -w "$GATEWAY_PLIST"
+  echo "QWEN36_TELEGRAM_GATEWAY_OK"
+fi
 
 echo "QWEN36_INSTALL_OK"
 echo "NOTE: the first turn after server start evaluates the full Hermes prefix and may take about six minutes. Keep the conversation open for fast subsequent turns."

@@ -1,6 +1,6 @@
 # Dedicated Telegram Handoff
 
-Status: **not configured**. Telegram remains disabled in the `qwen36` profile until Rick supplies a dedicated bot token through a secure channel.
+Status: **credential-free source**. Runtime deployment state is local to the target Mac and must never be inferred from this repository.
 
 ## Required inputs
 
@@ -18,20 +18,21 @@ Never paste the token into Git, Obsidian, documentation, model files, benchmark 
 4. Configure only Rick's user ID in the Telegram allowlist.
 5. Keep `platforms.telegram.enabled: false` until secret and allowlist read-back checks pass.
 6. Enable Telegram only in the qwen36 profile.
-7. Start only qwen36's gateway; do not restart Commander, Mechanic, Ornith, or other gateways.
-8. Verify:
+7. Start only qwen36's gateway through `qwen36_hermes.py`; a standard `hermes gateway install` entry point will reject the measured 8K model at message time.
+8. Configure Telegram with the qualified file-only tool catalog. Hermes's full Telegram defaults overflow this 8K lane before generation.
+9. Verify:
    - Telegram `getMe` identity matches the dedicated bot.
    - Gateway PID, profile path, model route, and startup command are current.
    - Startup logs report Telegram connected without exposing the token.
    - A direct identity request returns Qwen36, not another agent.
    - A file-mode native Hermes tool action creates an independently verified fixture.
    - First-turn cold latency is reported honestly; the same live conversation's second turn is measured.
-9. Record rollback:
+10. Record rollback:
    - Stop only qwen36 gateway.
    - Disable Telegram in only qwen36 config.
    - Remove the qwen36 secret through Hermes secret management.
    - Restore the timestamped profile backup if required.
-10. Update the public status only with redacted evidence. Never commit runtime `.env` or gateway logs containing private identifiers.
+11. Update the public status only with redacted evidence. Never commit runtime `.env` or gateway logs containing private identifiers.
 
 ## Acceptance proof table
 

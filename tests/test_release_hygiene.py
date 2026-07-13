@@ -26,6 +26,12 @@ class ReleaseHygieneTests(unittest.TestCase):
         self.assertEqual(text.count("__HOME__"), 2)
         self.assertNotIn("/Users/", text)
 
+        gateway = (ROOT / "launchd/ai.hermes.gateway-qwen36.plist").read_text()
+        self.assertGreaterEqual(gateway.count("__HOME__"), 6)
+        self.assertNotIn("/Users/", gateway)
+        self.assertIn("qwen36_hermes.py", gateway)
+        self.assertNotIn("<string>hermes_cli.main</string>", gateway)
+
     def test_wrappers_forward_all_arguments(self):
         for name in ("qwen36-file", "qwen36-terminal", "qwen36-server"):
             text = (ROOT / "scripts" / name).read_text()
@@ -37,6 +43,12 @@ class ReleaseHygieneTests(unittest.TestCase):
             "24dfb0786e3b6b32e16082816a8245f4cf2fbaea71345062943c4323763ce5c6",
             text,
         )
+
+    def test_installer_preserves_and_bounds_telegram(self):
+        text = (ROOT / "scripts/install-qwen36.sh").read_text()
+        self.assertIn('telegram.setdefault("enabled",False)', text)
+        self.assertIn("tools disable --platform telegram", text)
+        self.assertIn("ai.hermes.gateway-qwen36", text)
 
 
 if __name__ == "__main__":
